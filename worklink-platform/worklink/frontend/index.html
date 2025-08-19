@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkLink - Connect with Skilled Workers</title>
+    <meta name="description" content="WorkLink connects clients with skilled informal workers including carpenters, plumbers, electricians, tailors, and more.">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <i class="fas fa-link"></i>
+                    <span>WorkLink</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-auth">
+                <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                <button class="btn btn-primary" onclick="showRegisterModal()">Sign Up</button>
+            </div>
+            
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Connect with <span class="highlight">Skilled Workers</span> in Your Area
+                </h1>
+                <p class="hero-description">
+                    Find trusted carpenters, plumbers, electricians, tailors, and more. 
+                    Get quality work done by verified professionals in your community.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="showRegisterModal('client')">
+                        <i class="fas fa-search"></i>
+                        Find Workers
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="showRegisterModal('worker')">
+                        <i class="fas fa-briefcase"></i>
+                        Join as Worker
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Skilled Workers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5000+</span>
+                        <span class="stat-label">Jobs Completed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="worker-profile">
+                        <img src="../assets/images/worker-1.jpg" alt="Skilled Worker" class="worker-avatar">
+                        <div class="worker-info">
+                            <h4>John Carpenter</h4>
+                            <p>Master Carpenter</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Services</h2>
+                <p>Find skilled professionals for all your needs</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3>Carpentry</h3>
+                    <p>Custom furniture, repairs, and woodworking projects</p>
+                    <span class="service-count">150+ Workers</span>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Plumbing</h3>
+                    <p>Pipe installation, repairs, and maintenance</p>
+                    <span class="service-count">120+ Workers</span>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Electrical</h3>
+                    <p>Wiring, installations, and electrical repairs</p>
+                    <span class="service-count">90+ Workers</span>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Masonry</h3>
+                    <p>Brick work, concrete, and construction</p>
+                    <span class="service-count">80+ Workers</span>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Tailoring</h3>
+                    <p>Custom clothing and alterations</p>
+                    <span class="service-count">60+ Workers</span>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-scissors"></i>
+                    </div>
+                    <h3>Hair & Beauty</h3>
+                    <p>Professional styling and beauty services</p>
+                    <span class="service-count">100+ Workers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How WorkLink Works</h2>
+                <p>Simple steps to get your work done</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Post Your Job</h3>
+                        <p>Describe your project and set your budget. Our platform makes it easy to communicate your needs.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Receive Proposals</h3>
+                        <p>Skilled workers in your area will submit proposals with their rates and timelines.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Choose & Connect</h3>
+                        <p>Review profiles, ratings, and proposals. Chat with workers before making your decision.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Get Work Done</h3>
+                        <p>Work with your chosen professional and pay securely through our platform.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Workers Section -->
+    <section class="featured-workers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Workers</h2>
+                <p>Top-rated professionals in your area</p>
+            </div>
+            
+            <div class="workers-grid">
+                <div class="worker-card">
+                    <img src="../assets/images/worker-1.jpg" alt="John Carpenter" class="worker-image">
+                    <div class="worker-info">
+                        <h4>John Carpenter</h4>
+                        <p class="worker-skill">Master Carpenter</p>
+                        <div class="worker-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>4.9 (156 reviews)</span>
+                        </div>
+                        <p class="worker-rate">$45/hour</p>
+                        <button class="btn btn-outline btn-small">View Profile</button>
+                    </div>
+                </div>
+                
+                <div class="worker-card">
+                    <img src="../assets/images/worker-2.jpg" alt="Maria Rodriguez" class="worker-image">
+                    <div class="worker-info">
+                        <h4>Maria Rodriguez</h4>
+                        <p class="worker-skill">Licensed Plumber</p>
+                        <div class="worker-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>4.9 (203 reviews)</span>
+                        </div>
+                        <p class="worker-rate">$55/hour</p>
+                        <button class="btn btn-outline btn-small">View Profile</button>
+                    </div>
+                </div>
+                
+                <div class="worker-card">
+                    <img src="../assets/images/worker-3.jpg" alt="David Johnson" class="worker-image">
+                    <div class="worker-info">
+                        <h4>David Johnson</h4>
+                        <p class="worker-skill">Certified Electrician</p>
+                        <div class="worker-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>4.7 (189 reviews)</span>
+                        </div>
+                        <p class="worker-rate">$60/hour</p>
+                        <button class="btn btn-outline btn-small">View Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-link"></i>
+                        <span>WorkLink</span>
+                    </div>
+                    <p>Connecting skilled workers with clients who need quality services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>For Clients</h4>
+                    <ul>
+                        <li><a href="#">Find Workers</a></li>
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Safety</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>For Workers</h4>
+                    <ul>
+                        <li><a href="#">Join WorkLink</a></li>
+                        <li><a href="#">Find Jobs</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 WorkLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to WorkLink</h3>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+                <p class="auth-switch">
+                    Don't have an account? 
+                    <a href="#" onclick="switchToRegister()">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Join WorkLink</h3>
+                <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="user-type-selector">
+                    <label class="user-type-option">
+                        <input type="radio" name="user_type" value="client" checked>
+                        <div class="user-type-card">
+                            <i class="fas fa-user"></i>
+                            <span>I need services</span>
+                        </div>
+                    </label>
+                    <label class="user-type-option">
+                        <input type="radio" name="user_type" value="worker">
+                        <div class="user-type-card">
+                            <i class="fas fa-briefcase"></i>
+                            <span>I provide services</span>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="last_name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="City, State">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                <p class="auth-switch">
+                    Already have an account? 
+                    <a href="#" onclick="switchToLogin()">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>
+

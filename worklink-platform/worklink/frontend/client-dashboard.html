@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - WorkLink</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Dashboard Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-brand">
+            <a href="index.html">
+                <i class="fas fa-link"></i>
+                <span>WorkLink</span>
+            </a>
+        </div>
+        
+        <div class="nav-user">
+            <div class="user-info">
+                <img src="../assets/images/default-avatar.jpg" alt="User Avatar" class="user-avatar" id="userAvatar">
+                <div class="user-details">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <span class="user-role">Client</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline btn-small" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#post-job" class="nav-item" data-section="post-job">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Post a Job</span>
+                </a>
+                <a href="#my-jobs" class="nav-item" data-section="my-jobs">
+                    <i class="fas fa-briefcase"></i>
+                    <span>My Jobs</span>
+                </a>
+                <a href="#find-workers" class="nav-item" data-section="find-workers">
+                    <i class="fas fa-search"></i>
+                    <span>Find Workers</span>
+                </a>
+                <a href="#messages" class="nav-item" data-section="messages">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                    <span class="badge" id="messagesBadge">0</span>
+                </a>
+                <a href="#wallet" class="nav-item" data-section="wallet">
+                    <i class="fas fa-wallet"></i>
+                    <span>Wallet</span>
+                </a>
+                <a href="#profile" class="nav-item" data-section="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Section -->
+            <section id="overview-section" class="dashboard-section active">
+                <div class="section-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening with your projects.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalJobs">0</h3>
+                            <p>Total Jobs Posted</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="activeJobs">0</h3>
+                            <p>Active Jobs</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedJobs">0</h3>
+                            <p>Completed Jobs</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalSpent">$0</h3>
+                            <p>Total Spent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Jobs</h3>
+                            <a href="#my-jobs" class="view-all">View All</a>
+                        </div>
+                        <div class="card-content">
+                            <div id="recentJobs" class="jobs-list">
+                                <!-- Jobs will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Messages</h3>
+                            <a href="#messages" class="view-all">View All</a>
+                        </div>
+                        <div class="card-content">
+                            <div id="recentMessages" class="messages-list">
+                                <!-- Messages will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Post Job Section -->
+            <section id="post-job-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Post a New Job</h1>
+                    <p>Describe your project and find the perfect worker for the job.</p>
+                </div>
+
+                <div class="form-container">
+                    <form id="postJobForm" class="job-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title</label>
+                                <input type="text" id="jobTitle" name="title" required placeholder="e.g., Kitchen Cabinet Installation">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="jobCategory">Category</label>
+                                <select id="jobCategory" name="category_id" required>
+                                    <option value="">Select a category</option>
+                                    <!-- Categories will be loaded here -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDescription">Job Description</label>
+                            <textarea id="jobDescription" name="description" required rows="5" 
+                                placeholder="Describe your project in detail. Include materials, timeline, and any specific requirements."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budgetMin">Minimum Budget ($)</label>
+                                <input type="number" id="budgetMin" name="budget_min" min="0" step="0.01" placeholder="0.00">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="budgetMax">Maximum Budget ($)</label>
+                                <input type="number" id="budgetMax" name="budget_max" min="0" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobLocation">Location</label>
+                                <input type="text" id="jobLocation" name="location" placeholder="City, State">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="jobDeadline">Deadline</label>
+                                <input type="date" id="jobDeadline" name="deadline">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-plus"></i>
+                            Post Job
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- My Jobs Section -->
+            <section id="my-jobs-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>My Jobs</h1>
+                    <p>Manage your posted jobs and track their progress.</p>
+                </div>
+
+                <div class="jobs-filters">
+                    <button class="filter-btn active" data-status="all">All Jobs</button>
+                    <button class="filter-btn" data-status="open">Open</button>
+                    <button class="filter-btn" data-status="in_progress">In Progress</button>
+                    <button class="filter-btn" data-status="completed">Completed</button>
+                    <button class="filter-btn" data-status="cancelled">Cancelled</button>
+                </div>
+
+                <div id="myJobsList" class="jobs-grid">
+                    <!-- Jobs will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Find Workers Section -->
+            <section id="find-workers-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Find Workers</h1>
+                    <p>Browse and connect with skilled professionals in your area.</p>
+                </div>
+
+                <div class="search-filters">
+                    <div class="search-bar">
+                        <input type="text" id="workerSearch" placeholder="Search by skills, name, or location...">
+                        <button class="btn btn-primary" onclick="searchWorkers()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <!-- Categories will be loaded here -->
+                        </select>
+                        
+                        <select id="locationFilter">
+                            <option value="">All Locations</option>
+                            <!-- Locations will be loaded here -->
+                        </select>
+                        
+                        <select id="ratingFilter">
+                            <option value="">All Ratings</option>
+                            <option value="4.5">4.5+ Stars</option>
+                            <option value="4.0">4.0+ Stars</option>
+                            <option value="3.5">3.5+ Stars</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="workersList" class="workers-grid">
+                    <!-- Workers will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Messages</h1>
+                    <p>Communicate with workers and manage your conversations.</p>
+                </div>
+
+                <div class="messages-layout">
+                    <div class="conversations-list">
+                        <div class="conversations-header">
+                            <h3>Conversations</h3>
+                            <button class="btn btn-outline btn-small" onclick="refreshConversations()">
+                                <i class="fas fa-refresh"></i>
+                            </button>
+                        </div>
+                        <div id="conversationsList">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="chat-area">
+                        <div id="chatHeader" class="chat-header" style="display: none;">
+                            <div class="chat-user-info">
+                                <img src="../assets/images/default-avatar.jpg" alt="User" class="chat-avatar">
+                                <div class="chat-user-details">
+                                    <h4 id="chatUserName">Select a conversation</h4>
+                                    <span id="chatUserStatus">Online</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="no-conversation">
+                                <i class="fas fa-comments"></i>
+                                <p>Select a conversation to start messaging</p>
+                            </div>
+                        </div>
+
+                        <div id="chatInput" class="chat-input" style="display: none;">
+                            <form id="messageForm">
+                                <input type="text" id="messageText" placeholder="Type your message..." required>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wallet Section -->
+            <section id="wallet-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Wallet</h1>
+                    <p>Manage your payments and transaction history.</p>
+                </div>
+
+                <div class="wallet-overview">
+                    <div class="wallet-card">
+                        <div class="wallet-balance">
+                            <h3>Current Balance</h3>
+                            <div class="balance-amount" id="walletBalance">$0.00</div>
+                        </div>
+                        <div class="wallet-actions">
+                            <button class="btn btn-primary" onclick="showAddFundsModal()">
+                                <i class="fas fa-plus"></i>
+                                Add Funds
+                            </button>
+                            <button class="btn btn-outline" onclick="showWithdrawModal()">
+                                <i class="fas fa-minus"></i>
+                                Withdraw
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transactions-section">
+                    <div class="section-header">
+                        <h3>Transaction History</h3>
+                        <div class="transaction-filters">
+                            <select id="transactionFilter">
+                                <option value="">All Transactions</option>
+                                <option value="deposit">Deposits</option>
+                                <option value="payment">Payments</option>
+                                <option value="withdrawal">Withdrawals</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="transactionsList" class="transactions-list">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Profile Settings</h1>
+                    <p>Update your personal information and account settings.</p>
+                </div>
+
+                <div class="profile-container">
+                    <form id="profileForm" class="profile-form">
+                        <div class="profile-avatar-section">
+                            <div class="avatar-upload">
+                                <img src="../assets/images/default-avatar.jpg" alt="Profile Picture" id="profileAvatar">
+                                <button type="button" class="btn btn-outline btn-small" onclick="uploadAvatar()">
+                                    <i class="fas fa-camera"></i>
+                                    Change Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileFirstName">First Name</label>
+                                <input type="text" id="profileFirstName" name="first_name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileLastName">Last Name</label>
+                                <input type="text" id="profileLastName" name="last_name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" name="email" required readonly>
+                            <small>Email cannot be changed. Contact support if needed.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profilePhone">Phone Number</label>
+                            <input type="tel" id="profilePhone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileLocation">Location</label>
+                            <input type="text" id="profileLocation" name="location" placeholder="City, State">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileBio">Bio</label>
+                            <textarea id="profileBio" name="bio" rows="4" 
+                                placeholder="Tell us about yourself and what kind of projects you're looking for..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/client-dashboard.js"></script>
+</body>
+</html>
+
